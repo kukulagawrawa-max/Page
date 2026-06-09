@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Story</title><style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    background-image:url("background.jpeg");
+    background-repeat:no-repeat;
+    background-position:center center;
+    background-size:contain;
+    background-color:black;
+    font-family:Arial,sans-serif;
+}
+
+#scene{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    transform-origin:center;
+}
+
+.zoom{
+    animation:zoomIn 6s forwards;
+}
+
+@keyframes zoomIn{
+    from{transform:scale(1);}
+    to{transform:scale(1.08);}
+}
+
+.char{
+    position:absolute;
+    bottom:80px;
+    width:180px;
+}
+
+#boy{
+    left:-180px;
+    transition:transform 6s linear;
+}
+
+#girl{
+    right:120px;
+    transition:transform 1s ease;
+}
+
+.walk{
+    animation:walkCycle .4s infinite;
+}
+
+@keyframes walkCycle{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(5px);}
+    100%{transform:translateY(0);}
+}
+
+#ring{
+    position:absolute;
+    bottom:180px;
+    opacity:0;
+    font-size:0;
+}
+
+.spark{
+    animation:sparkle 1s infinite;
+}
+
+@keyframes sparkle{
+    0%{
+        text-shadow:0 0 5px gold;
+        transform:scale(1);
+    }
+    50%{
+        text-shadow:0 0 20px gold;
+        transform:scale(1.3);
+    }
+    100%{
+        text-shadow:0 0 5px gold;
+        transform:scale(1);
+    }
+}
+
+#text{
+    position:absolute;
+    top:15%;
+    width:100%;
+    text-align:center;
+    font-size:3rem;
+    color:white;
+    text-shadow:0 0 15px black;
+    opacity:0;
+    transition:opacity 2s ease;
+}
+
+#startBtn{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    padding:15px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:pink;
+    cursor:pointer;
+}
+
+.heart{
+    position:absolute;
+    color:pink;
+    font-size:22px;
+    animation:floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-400px) scale(1.5);
+        opacity:0;
+    }
+}
+</style></head><body><div id="scene"><div id="text">Menuli ❤️ Will You Be Mine?</div>
+
+<img id="boy" class="char" src="boy.webp">
+<img id="girl" class="char" src="girl.webp">
+
+<div id="ring">💍</div>
+
+<button id="startBtn">Start Love Story ❤️</button>
+
+<audio id="music" src="music.mp3"></audio>
+
+</div><script>
+
+const boy = document.getElementById("boy");
+const girl = document.getElementById("girl");
+const ring = document.getElementById("ring");
+const text = document.getElementById("text");
+const music = document.getElementById("music");
+const btn = document.getElementById("startBtn");
+const scene = document.getElementById("scene");
+
+let heartInterval;
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left =
+        Math.random() * window.innerWidth + "px";
+
+    heart.style.top =
+        window.innerHeight + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },4000);
+}
+
+btn.onclick = () => {
+
+    btn.style.display = "none";
+
+    music.play().catch(()=>{});
+
+    heartInterval =
+        setInterval(createHeart,300);
+
+    boy.classList.add("walk");
+
+    const boyRect =
+        boy.getBoundingClientRect();
+
+    const girlRect =
+        girl.getBoundingClientRect();
+
+    const distance =
+        girlRect.left -
+        boyRect.left -
+        220;
+
+    boy.style.transform =
+        `translateX(${distance}px)`;
+
+    setTimeout(()=>{
+
+        boy.classList.remove("walk");
+
+        boy.style.transform =
+            `translateX(${distance}px) translateY(25px) rotate(-15deg)`;
+
+        girl.style.transform =
+            "scale(1.05)";
+
+        ring.style.left =
+            (girlRect.left - 40) + "px";
+
+        ring.style.opacity = "1";
+        ring.style.fontSize = "3rem";
+        ring.classList.add("spark");
+
+        scene.classList.add("zoom");
+
+        setTimeout(()=>{
+            text.style.opacity = "1";
+        },1500);
+
+        setTimeout(()=>{
+            clearInterval(heartInterval);
+        },10000);
+
+    },6000);
+};
+
+</script></body>
+</html>
